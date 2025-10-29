@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang=\"tr\">
+<head>
+    <meta charset=\"UTF-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+    <title>Happy Birthday Esuuşş 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .birthday-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0C2340 0%, #1a1a2e 50%, #800020 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .birthday-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(128, 0, 32, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        #confetti-canvas, #stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #confetti-canvas {
+            z-index: 100;
+        }
+
+        #stars-canvas {
+            z-index: 99;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .birthday-message {
+            margin-bottom: 4rem;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            margin: 0 0 1rem 0;
+            text-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.3),
+                0 0 40px rgba(128, 0, 32, 0.2),
+                0 4px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.05em;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFD700 50%, #FFFFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 2rem 0;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .message-text {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #FFFFFF;
+            line-height: 1.8;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .message-text p {
+            margin: 0.8rem 0;
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .message-text p:nth-child(1) { animation-delay: 0.3s; }
+        .message-text p:nth-child(2) { animation-delay: 0.6s; }
+        .message-text p:nth-child(3) { animation-delay: 0.9s; }
+
+        .countdown-container {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+            opacity: 0;
+        }
+
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            min-width: 140px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .time-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .time-label {
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 20px rgba(255, 255, 255, 0.3),
+                    0 0 40px rgba(128, 0, 32, 0.2),
+                    0 4px 8px rgba(0, 0, 0, 0.4);
+            }
+            to {
+                text-shadow: 
+                    0 0 30px rgba(255, 255, 255, 0.5),
+                    0 0 60px rgba(128, 0, 32, 0.4),
+                    0 4px 8px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 3rem; }
+            .name { font-size: 4rem; }
+            .message-text { font-size: 1.3rem; }
+            .countdown-container { gap: 1rem; }
+            .countdown-box { padding: 1.5rem 2rem; min-width: 110px; }
+            .time-value { font-size: 3rem; }
+            .time-label { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class=\"birthday-page\">
+        <canvas id=\"confetti-canvas\"></canvas>
+        <canvas id=\"stars-canvas\"></canvas>
+        
+        <audio id=\"birthday-music\" loop>
+            <source src=\"https://cdn.pixabay.com/audio/2022/02/22/audio_d1718ab41b.mp3\" type=\"audio/mpeg\">
+        </audio>
+
+        <div class=\"content\">
+            <div class=\"birthday-message\">
+                <h1 class=\"title\">Happy Birthday</h1>
+                <h2 class=\"name\">Esuuşş</h2>
+                <div class=\"message-text\">
+                    <p>İyi ki doğduunn Esuuşş</p>
+                    <p>İyi ki hayatıma dahil olmuşsun</p>
+                    <p>İyi ki varsınn 🥳🥳</p>
+                </div>
+            </div>
+
+            <div class=\"countdown-container\">
+                <div class=\"countdown-box\">
+                    <div class=\"time-value\" id=\"days\">0</div>
+                    <div class=\"time-label\">Gün</div>
+                </div>
+                <div class=\"countdown-box\">
+                    <div class=\"time-value\" id=\"hours\">0</div>
+                    <div class=\"time-label\">Saat</div>
+                </div>
+                <div class=\"countdown-box\">
+                    <div class=\"time-value\" id=\"minutes\">0</div>
+                    <div class=\"time-label\">Dakika</div>
+                </div>
+                <div class=\"countdown-box\">
+                    <div class=\"time-value\" id=\"seconds\">0</div>
+                    <div class=\"time-label\">Saniye</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-play music
+        const audio = document.getElementById('birthday-music');
+        audio.play().catch(e => console.log('Autoplay prevented'));
+
+        // Countdown
+        function updateCountdown() {
+            const targetDate = new Date('2025-12-06T00:00:00');
+            const now = new Date();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                document.getElementById('days').textContent = Math.floor(difference / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').textContent = Math.floor((difference / (1000 * 60 * 60)) % 24);
+                document.getElementById('minutes').textContent = Math.floor((difference / 1000 / 60) % 60);
+                document.getElementById('seconds').textContent = Math.floor((difference / 1000) % 60);
+            }
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Confetti
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+
+        const colors = ['#0C2340', '#800020', '#FFFFFF', '#000000'];
+        let confettiParticles = [];
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * confettiCanvas.width;
+                this.y = -10;
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 2 - 1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                return this.y < confettiCanvas.height;
+            }
+
+            draw() {
+                confettiCtx.save();
+                confettiCtx.translate(this.x, this.y);
+                confettiCtx.rotate((this.rotation * Math.PI) / 180);
+                confettiCtx.fillStyle = this.color;
+                confettiCtx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 1.5);
+                confettiCtx.restore();
+            }
+        }
+
+        function createConfettiBurst() {
+            for (let i = 0; i < 50; i++) {
+                confettiParticles.push(new ConfettiParticle());
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles = confettiParticles.filter(particle => {
+                particle.update();
+                particle.draw();
+                return particle.y < confettiCanvas.height;
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        createConfettiBurst();
+        animateConfetti();
+        setInterval(createConfettiBurst, 8000);
+
+        // Stars
+        const starsCanvas = document.getElementById('stars-canvas');
+        const starsCtx = starsCanvas.getContext('2d');
+        starsCanvas.width = window.innerWidth;
+        starsCanvas.height = window.innerHeight;
+
+        let stars = [];
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * starsCanvas.width;
+                this.y = -30;
+                this.size = Math.random() * 20 + 15;
+                this.speedY = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.6 - 0.3;
+                this.opacity = 1;
+                this.fadeSpeed = Math.random() * 0.01 + 0.005;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity -= this.fadeSpeed;
+                return this.y < starsCanvas.height && this.opacity > 0;
+            }
+
+            draw() {
+                starsCtx.save();
+                starsCtx.globalAlpha = this.opacity * 0.7;
+                starsCtx.translate(this.x, this.y);
+                
+                starsCtx.beginPath();
+                const spikes = 5;
+                const outerRadius = this.size / 2;
+                const innerRadius = outerRadius / 2.5;
+                
+                for (let i = 0; i < spikes * 2; i++) {
+                    const radius = i % 2 === 0 ? outerRadius : innerRadius;
+                    const angle = (i * Math.PI) / spikes - Math.PI / 2;
+                    const x = Math.cos(angle) * radius;
+                    const y = Math.sin(angle) * radius;
+                    
+                    if (i === 0) {
+                        starsCtx.moveTo(x, y);
+                    } else {
+                        starsCtx.lineTo(x, y);
+                    }
+                }
+                
+                starsCtx.closePath();
+                starsCtx.fillStyle = '#FFFFFF';
+                starsCtx.fill();
+                starsCtx.restore();
+            }
+        }
+
+        function createStarBurst() {
+            for (let i = 0; i < 15; i++) {
+                stars.push(new Star());
+            }
+        }
+
+        function animateStars() {
+            starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+            stars = stars.filter(star => {
+                star.update();
+                star.draw();
+                return star.y < starsCanvas.height && star.opacity > 0;
+            });
+            requestAnimationFrame(animateStars);
+        }
+
+        createStarBurst();
+        animateStars();
+        setInterval(createStarBurst, 8000);
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            starsCanvas.width = window.innerWidth;
+            starsCanvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>"
+Observation: Create successful: /tmp/birthday-single-file.html
